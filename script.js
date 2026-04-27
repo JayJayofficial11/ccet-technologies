@@ -2,54 +2,56 @@ document.addEventListener('DOMContentLoaded', () => {
     const header = document.getElementById('header');
     const reveals = document.querySelectorAll('.reveal');
     const detailedForm = document.getElementById('detailedProjectForm');
+    const menuToggle = document.getElementById('menu-toggle');
+    const menu = document.getElementById('menu');
 
-    // Sticky Header Logic
+    // Intersection Observer for Reveal on Scroll
+    const revealOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px"
+    };
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, revealOptions);
+
+    reveals.forEach(reveal => {
+        revealObserver.observe(reveal);
+    });
+
     const handleScroll = () => {
         if (window.scrollY > 50) {
             header?.classList.add('scrolled');
         } else {
             header?.classList.remove('scrolled');
         }
-        
-        // Scroll Reveal Logic
-        reveals.forEach(element => {
-            const windowHeight = window.innerHeight;
-            const elementTop = element.getBoundingClientRect().top;
-            const elementVisible = 150;
-            
-            if (elementTop < windowHeight - elementVisible) {
-                element.classList.add('active');
-            }
-        });
     };
 
     window.addEventListener('scroll', handleScroll);
-    handleScroll(); // Run once in case page starts scrolled
+    handleScroll();
 
     // Form Submission Handling for Detailed Form
     if (detailedForm) {
-        detailedForm.addEventListener('submit', async (e) => {
-            // We are using Formspree, which handles the submission via the 'action' attribute.
-            // But we can add a loading state and validation here.
+        detailedForm.addEventListener('submit', (e) => {
             const submitBtn = detailedForm.querySelector('button[type="submit"]');
-            const originalText = submitBtn.innerText;
-            
-            submitBtn.innerText = 'Processing Submission...';
-            submitBtn.disabled = true;
-
-            // Formspree works better with standard submission, 
-            // but we'll let it submit and the user will see the confirmation page.
-            // If they wanted AJAX, we could use fetch().
+            if (submitBtn) {
+                submitBtn.innerText = 'Processing Submission...';
+                submitBtn.disabled = true;
+            }
         });
     }
 
-    // Smooth Scroll for Nav Links (supporting cross-page anchor links)
+    // Smooth Scroll and Menu Closing
     const navLinks = document.querySelectorAll('.nav-links a, .btn');
     navLinks.forEach(link => {
         link.addEventListener('click', function(e) {
             const href = this.getAttribute('href');
             
-            // Check if it's an anchor on the current page
             if (href.startsWith('#') && href.length > 1) {
                 e.preventDefault();
                 const targetElement = document.querySelector(href);
@@ -60,7 +62,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     });
                 }
             } else if (href.includes('#')) {
-                // If it's something like index.html#about
                 const [page, anchor] = href.split('#');
                 const currentPage = window.location.pathname.split('/').pop() || 'index.html';
                 
@@ -75,31 +76,27 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 }
             }
+            // Close mobile menu if open
+            if (menu && menu.classList.contains('active')) {
+                menu.classList.remove('active');
+                const icon = menuToggle?.querySelector('i');
+                if (icon) icon.className = 'bx bx-menu';
+            }
         });
-    // Mobile Menu Toggle
-    const menuToggle = document.getElementById('menu-toggle');
-    const menu = document.getElementById('menu');
+    });
 
+    // Mobile Menu Toggle
     if (menuToggle && menu) {
         menuToggle.addEventListener('click', () => {
             menu.classList.toggle('active');
-            // Change icon
             const icon = menuToggle.querySelector('i');
-            if (menu.classList.contains('active')) {
-                icon.className = 'bx bx-x';
-            } else {
-                icon.className = 'bx bx-menu';
+            if (icon) {
+                if (menu.classList.contains('active')) {
+                    icon.className = 'bx bx-x';
+                } else {
+                    icon.className = 'bx bx-menu';
+                }
             }
         });
     }
-
-    // Close menu when clicking a link
-    const links = document.querySelectorAll('.nav-links a');
-    links.forEach(link => {
-        link.addEventListener('click', () => {
-            menu.classList.remove('active');
-            const icon = menuToggle.querySelector('i');
-            if (icon) icon.className = 'bx bx-menu';
-        });
-    });
 });
