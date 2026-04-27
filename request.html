@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Request Form | CCET Technologies</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { background-color: #f4f7f6; }
+        header { background-color: var(--white); box-shadow: 0 2px 10px rgba(0,0,0,0.1); padding: 15px 0; position: relative; }
+        .logo { color: var(--primary-color) !important; }
+        .logo span { color: var(--accent-color) !important; }
+        .nav-links a { color: var(--text-main) !important; }
+        .section-padding { padding: 60px 0; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">CCET<span>Technologies</span></a>
+                <ul class="nav-links" id="menu">
+                    <li><a href="index.html#home">Home</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="index.html#services">Services</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+                <div class="mobile-toggle" id="menu-toggle"><i class='bx bx-menu'></i></div>
+                <a href="index.html" class="btn btn-outline nav-btn">Back to Home</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="section-padding">
+        <div class="container">
+            <div class="intake-form-container">
+                <div class="form-header">
+                    <h1>Project Request & Consultation Form</h1>
+                    <p>Thank you for choosing CCET Technologies. This form helps us understand your project idea, expectations, and requirements so we can deliver a solution tailored to your needs. Our team will review your submission and get back to you within 24–48 hours.</p>
+                </div>
+
+                <!-- Replace the action URL with your Formspree endpoint after signing up -->
+                <form id="detailedProjectForm" action="https://formspree.io/f/xvzdnqnr" method="POST">
+                    
+                    <!-- SECTION 1: CLIENT INFORMATION -->
+                    <div class="form-section">
+                        <h3><i class='bx bx-user'></i> Section 1: Client Information</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="fullName">Full Name *</label>
+                                <input type="text" name="Full Name" id="fullName" required placeholder="John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label for="companyName">Company / Brand Name (Optional)</label>
+                                <input type="text" name="Company Name" id="companyName" placeholder="Your Company">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" name="Email" id="email" required placeholder="john@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number (WhatsApp preferred) *</label>
+                                <input type="tel" name="Phone Number" id="phone" required placeholder="080 000 0000">
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="location">Location (City & Country) *</label>
+                                <input type="text" name="Location" id="location" required placeholder="Lagos, Nigeria">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 2: PROJECT OVERVIEW -->
+                    <div class="form-section">
+                        <h3><i class='bx bx-search-alt'></i> Section 2: Project Overview</h3>
+                        <div class="form-group">
+                            <label>What service do you need? *</label>
+                            <select name="Service Needed" required>
+                                <option value="">Select a service</option>
+                                <option value="Website Development">Website Development</option>
+                                <option value="Web Application">Web Application (Custom System / Platform)</option>
+                                <option value="Mobile App">Mobile App (Android / iOS)</option>
+                                <option value="UI/UX Design Only">UI/UX Design Only</option>
+                                <option value="E-commerce Store">E-commerce Store</option>
+                                <option value="Website Redesign">Website Redesign / Upgrade</option>
+                                <option value="Maintenance">Maintenance & Support</option>
+                                <option value="Consultation">Not sure (Need consultation)</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="projectIdea">Briefly describe your project idea *</label>
+                            <textarea name="Project Description" id="projectIdea" rows="5" required placeholder="Describe what you want, how it should work, etc."></textarea>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>What is the main goal of this project?</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-item"><input type="checkbox" name="Goal[]" value="Sell products"> To sell products/services</label>
+                                <label class="checkbox-item"><input type="checkbox" name="Goal[]" value="Promote brand"> To promote my brand</label>
+                                <label class="checkbox-item"><input type="checkbox" name="Goal[]" value="Automate process"> To automate a process</label>
+                                <label class="checkbox-item"><input type="checkbox" name="Goal[]" value="Manage users"> To manage users/customers</label>
+                                <label class="checkbox-item"><input type="checkbox" name="Goal[]" value="Build startup"> To build a startup idea</label>
+                                <label class="checkbox-item"><input type="checkbox" name="Goal[]" value="Internal use"> For internal use</label>
+                            </div>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="targetAudience">Who are your target users/audience?</label>
+                            <textarea name="Target Audience" id="targetAudience" rows="2" placeholder="e.g. students, businesses, general public"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 3: PROJECT DETAILS -->
+                    <div class="form-section">
+                        <h3><i class='bx bx-list-check'></i> Section 3: Project Details</h3>
+                        <div class="form-group full-width">
+                            <label>Do you currently have any of the following?</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-item"><input type="checkbox" name="Assets[]" value="Domain"> Domain name</label>
+                                <label class="checkbox-item"><input type="checkbox" name="Assets[]" value="Hosting"> Hosting/server</label>
+                                <label class="checkbox-item"><input type="checkbox" name="Assets[]" value="Existing site"> Existing website/app</label>
+                                <label class="checkbox-item"><input type="checkbox" name="Assets[]" value="Logo"> Logo/branding</label>
+                                <label class="checkbox-item"><input type="checkbox" name="Assets[]" value="None"> None yet</label>
+                            </div>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="existingLink">If you have an existing website/app, provide the link</label>
+                            <input type="url" name="Existing Link" id="existingLink" placeholder="https://example.com">
+                        </div>
+                        <div class="form-group full-width">
+                            <label>What key features would you like in your project?</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-item"><input type="checkbox" name="Features[]" value="User login"> User login</label>
+                                <label class="checkbox-item"><input type="checkbox" name="Features[]" value="Admin dashboard"> Admin dashboard</label>
+                                <label class="checkbox-item"><input type="checkbox" name="Features[]" value="Payment"> Payment integration</label>
+                                <label class="checkbox-item"><input type="checkbox" name="Features[]" value="Product list"> Product catalog</label>
+                                <label class="checkbox-item"><input type="checkbox" name="Features[]" value="Booking"> Booking system</label>
+                                <label class="checkbox-item"><input type="checkbox" name="Features[]" value="Chat"> Messaging/chat</label>
+                                <label class="checkbox-item"><input type="checkbox" name="Features[]" value="Notifications"> Notifications</label>
+                                <label class="checkbox-item"><input type="checkbox" name="Features[]" value="File upload"> File upload</label>
+                                <label class="checkbox-item"><input type="checkbox" name="Features[]" value="Search"> Search & filtering</label>
+                                <label class="checkbox-item"><input type="checkbox" name="Features[]" value="Analytics"> Analytics dashboard</label>
+                                <label class="checkbox-item"><input type="checkbox" name="Features[]" value="API"> API integration</label>
+                                <label class="checkbox-item"><input type="checkbox" name="Features[]" value="Multi-role"> Multi-user roles</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Do you have content ready?</label>
+                            <select name="Content Status">
+                                <option value="Ready">Yes, everything is ready</option>
+                                <option value="Partially">Partially ready</option>
+                                <option value="Needs Help">No, I will need help</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 4: DESIGN & BRANDING -->
+                    <div class="form-section">
+                        <h3><i class='bx bx-palette'></i> Section 4: Design & Branding</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Do you already have a logo?</label>
+                                <select name="Has Logo">
+                                    <option value="Yes">Yes</option>
+                                    <option value="No">No (I need one designed)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Brand colors or style guidelines?</label>
+                                <select name="Has Style Guide">
+                                    <option value="Yes">Yes</option>
+                                    <option value="No">No</option>
+                                    <option value="Not sure">Not sure</option>
+                                </select>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="inspiration">Inspiration links (websites/apps you like)</label>
+                                <textarea name="Inspiration" id="inspiration" rows="2" placeholder="Share links here..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>What design style do you prefer?</label>
+                                <select name="Design Style">
+                                    <option value="Clean & Minimal">Clean & Minimal</option>
+                                    <option value="Modern & Professional">Modern & Professional</option>
+                                    <option value="Bold & Creative">Bold & Creative</option>
+                                    <option value="Corporate/Formal">Corporate/Formal</option>
+                                    <option value="Fun & Colorful">Fun & Colorful</option>
+                                    <option value="Not sure">Not sure (Need guidance)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 5: TIMELINE & BUDGET -->
+                    <div class="form-section">
+                        <h3><i class='bx bx-calendar-event'></i> Section 5: Timeline & Budget</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>When would you like to start?</label>
+                                <select name="Start Time">
+                                    <option value="Immediately">Immediately</option>
+                                    <option value="1-2 weeks">Within 1–2 weeks</option>
+                                    <option value="Month">Within a month</option>
+                                    <option value="Flexible">Flexible</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Expected delivery timeframe</label>
+                                <select name="Timeframe">
+                                    <option value="1-2 weeks">1–2 weeks</option>
+                                    <option value="3-4 weeks">3–4 weeks</option>
+                                    <option value="1-2 months">1–2 months</option>
+                                    <option value="2+ months">2+ months</option>
+                                    <option value="Not sure">Not sure (depends on scope)</option>
+                                </select>
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Estimated Budget</label>
+                                <select name="Budget">
+                                    <option value="Below ₦1M">Below ₦1M</option>
+                                    <option value="₦1M - ₦5M">₦1M - ₦5M</option>
+                                    <option value="₦5M - ₦20M">₦5M - ₦20M</option>
+                                    <option value="Above ₦20M">Above ₦20M</option>
+                                    <option value="Discuss">Prefer to discuss</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 6: TECHNICAL PREFERENCES -->
+                    <div class="form-section">
+                        <h3><i class='bx bx-cog'></i> Section 6: Technical Preferences</h3>
+                        <div class="form-group">
+                            <label>Preferred technology or platform?</label>
+                            <select name="Tech Preference">
+                                <option value="No preference">No preference (recommend best)</option>
+                                <option value="Django">Django (Python)</option>
+                                <option value="WordPress">WordPress</option>
+                                <option value="React / Next.js">React / Next.js</option>
+                                <option value="Flutter / React Native">Mobile App (Flutter / React Native)</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Will your project require any of the following?</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-item"><input type="checkbox" name="Technical[]" value="High security"> High security</label>
+                                <label class="checkbox-item"><input type="checkbox" name="Technical[]" value="Scalability"> Scalability</label>
+                                <label class="checkbox-item"><input type="checkbox" name="Technical[]" value="Integrations"> External integrations</label>
+                                <label class="checkbox-item"><input type="checkbox" name="Technical[]" value="Mobile-first"> Mobile-first response</label>
+                                <label class="checkbox-item"><input type="checkbox" name="Technical[]" value="Maintenance"> Ongoing maintenance</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 7: COMMUNICATION -->
+                    <div class="form-section">
+                        <h3><i class='bx bx-chat'></i> Section 7: Communication</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Preferred communication method</label>
+                                <select name="Communication">
+                                    <option value="WhatsApp">WhatsApp</option>
+                                    <option value="Email">Email</option>
+                                    <option value="Phone">Phone calls</option>
+                                    <option value="Zoom/Meet">Zoom/Google Meet</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Availability for meetings</label>
+                                <select name="Availability">
+                                    <option value="Weekdays">Weekdays</option>
+                                    <option value="Weekends">Weekends</option>
+                                    <option value="Flexible">Flexible</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 8: ADDITIONAL DETAILS -->
+                    <div class="form-section">
+                        <h3><i class='bx bx-plus-circle'></i> Section 8: Additional Details</h3>
+                        <div class="form-group">
+                            <label>How did you hear about us?</label>
+                            <select name="Source">
+                                <option value="Instagram">Instagram</option>
+                                <option value="Facebook">Facebook</option>
+                                <option value="Referral">Referral</option>
+                                <option value="Website">Website</option>
+                                <option value="Event">Event/Conference</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="extraInfo">Additional information or special requests?</label>
+                            <textarea name="Extra Info" id="extraInfo" rows="3" placeholder="Anything else we should know?"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 9: AGREEMENT -->
+                    <div class="form-section" style="border: none;">
+                        <h3><i class='bx bx-check-shield'></i> Section 9: Agreement</h3>
+                        <div class="form-group full-width">
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="Agreement" required> 
+                                I understand that submitting this form does not guarantee project acceptance. I agree to be contacted by CCET Technologies regarding this request.
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.1rem; padding: 18px;">Submit Project Request</button>
+                    <p style="text-align: center; margin-top: 20px; font-size: 0.85rem; color: var(--text-muted);">By clicking submit, your details will be sent securely to CCET Technologies.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-bottom" style="border: none;">
+                <div style="margin-bottom: 20px;">
+                    <a href="privacy.html" style="margin-right: 20px; opacity: 0.7;">Privacy Policy</a>
+                    <a href="terms.html" style="opacity: 0.7;">Terms of Service</a>
+                </div>
+                <p>&copy; 2026 CCET Technologies. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
